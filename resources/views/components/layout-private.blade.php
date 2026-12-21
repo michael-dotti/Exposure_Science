@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" class="dark"> {{-- di default in dark mode --}}
+<html lang="it" class="dark scroll-smooth"> {{-- di default in dark mode --}}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
