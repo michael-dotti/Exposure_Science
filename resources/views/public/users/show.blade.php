@@ -67,79 +67,80 @@
             </section>
 
             {{-- Corsi insegnati --}}
-            <section class="border-t border-white/10 bg-gray-900/40 px-6 py-5 sm:px-8">
+            @if($user->can('teaching'))   
+                <section class="border-t border-white/10 bg-gray-900/40 px-6 py-5 sm:px-8">
 
-                {{-- Intestazione compatta --}}
-                <div class="mb-4 flex items-center gap-3">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-sm text-cyan-400">
-                        <i
-                            class="fa-solid fa-graduation-cap"
-                            aria-hidden="true"
-                        ></i>
-                    </span>
+                    {{-- Intestazione compatta --}}
+                    <div class="mb-4 flex items-center gap-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-sm text-cyan-400">
+                            <i
+                                class="fa-solid fa-graduation-cap"
+                                aria-hidden="true"
+                            ></i>
+                        </span>
 
-                    <h2 class="text-base font-bold text-white">
-                        Corsi insegnati
-                    </h2>
-                </div>
+                        <h2 class="text-base font-bold text-white">
+                            Corsi insegnati
+                        </h2>
+                    </div>
 
-                {{-- Elenco dei corsi --}}
-                @if ($user->courses->isNotEmpty())
-                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {{-- Elenco dei corsi --}}
+                    @if ($user->courses->isNotEmpty())
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
-                        @foreach ($user->courses as $course)
-                            <a
-                                href="{{ route('public.courses.show', $course) }}"
-                                title="Visualizza il corso {{ $course->title }}"
-                                class="group flex min-w-0 items-center gap-3
-                                    rounded-xl border border-white/10
-                                    bg-gray-800 px-4 py-3
-                                    transition
-                                    hover:-translate-y-0.5
-                                    hover:border-cyan-400/30
-                                    hover:bg-gray-700"
-                            >
-                                {{-- Icona --}}
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-sm text-cyan-400 transition group-hover:bg-cyan-500 group-hover:text-white">
+                            @foreach ($user->courses as $course)
+                                <a
+                                    href="{{ route('public.courses.show', $course) }}"
+                                    title="Visualizza il corso {{ $course->title }}"
+                                    class="group flex min-w-0 items-center gap-3
+                                        rounded-xl border border-white/10
+                                        bg-gray-800 px-4 py-3
+                                        transition
+                                        hover:-translate-y-0.5
+                                        hover:border-cyan-400/30
+                                        hover:bg-gray-700"
+                                >
+                                    {{-- Icona --}}
+                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-sm text-cyan-400 transition group-hover:bg-cyan-500 group-hover:text-white">
+                                        <i
+                                            class="fa-solid fa-book-open"
+                                            aria-hidden="true"
+                                        ></i>
+                                    </span>
+
+                                    {{-- Titolo e codice --}}
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate text-sm font-semibold text-white">
+                                            {{ $course->title }}
+                                        </span>
+
+                                        <span class="mt-0.5 block truncate text-[11px] text-gray-400">
+                                            {{ $course->code }}
+                                        </span>
+                                    </span>
+
+                                    {{-- Freccia --}}
                                     <i
-                                        class="fa-solid fa-book-open"
+                                        class="fa-solid fa-chevron-right shrink-0
+                                            text-2xs text-gray-500 transition
+                                            group-hover:translate-x-0.5
+                                            group-hover:text-cyan-400"
                                         aria-hidden="true"
                                     ></i>
-                                </span>
+                                </a>
+                            @endforeach
 
-                                {{-- Titolo e codice --}}
-                                <span class="min-w-0 flex-1">
-                                    <span class="block truncate text-sm font-semibold text-white">
-                                        {{ $course->title }}
-                                    </span>
+                        </div>
+                    @else
+                        <div class="rounded-xl border border-dashed border-white/10 bg-gray-800/50 px-4 py-4 text-center">
+                            <p class="text-sm italic text-gray-400">
+                                Nessun corso associato.
+                            </p>
+                        </div>
+                    @endif
 
-                                    <span class="mt-0.5 block truncate text-[11px] text-gray-400">
-                                        {{ $course->code }}
-                                    </span>
-                                </span>
-
-                                {{-- Freccia --}}
-                                <i
-                                    class="fa-solid fa-chevron-right shrink-0
-                                        text-2xs text-gray-500 transition
-                                        group-hover:translate-x-0.5
-                                        group-hover:text-cyan-400"
-                                    aria-hidden="true"
-                                ></i>
-                            </a>
-                        @endforeach
-
-                    </div>
-                @else
-                    <div class="rounded-xl border border-dashed border-white/10 bg-gray-800/50 px-4 py-4 text-center">
-                        <p class="text-sm italic text-gray-400">
-                            Nessun corso associato.
-                        </p>
-                    </div>
-                @endif
-
-            </section>
-
+                </section>
+            @endif
 
             {{-- Contatti e curriculum --}}
             <section class="border-t border-white/10 bg-gray-900/60 p-5 sm:p-6">
