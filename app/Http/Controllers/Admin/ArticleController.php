@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Gate;
 use Mews\Purifier\Facades\Purifier;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use App\Enums\ResearchAreaType;
 
 class ArticleController extends Controller
 {
@@ -126,8 +127,8 @@ class ArticleController extends Controller
             ],
 
             'image_path' =>['required','image','max:5120','mimes:jpeg,png,jpg,webp'],
-            'areas' => ['required','array','min:1'],
-            'areas.*' => [Rule::enum(ResearchArea::class)],
+            'areas' => ['required', 'array', 'min:1'],
+            'areas.*' => ['required', 'integer', 'exists:research_areas,id'],
         ]);
 
         // 1.1) Ripulire l'articolo da eventuali script malevoli
@@ -243,7 +244,7 @@ class ArticleController extends Controller
             'users' => ['required', 'array', 'min:1'],
             'users.*' => ['required', 'exists:users,id'],
             'areas' => ['required', 'array', 'min:1'],
-            'areas.*' => [Rule::enum(ResearchArea::class)],
+            'areas.*' => ['required', 'integer', 'exists:research_areas,id'],
             
             // Applica le regole sul file SOLO se l'utente sta effettivamente caricando un file nuovo
             'file_path' => [
