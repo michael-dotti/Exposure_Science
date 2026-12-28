@@ -238,20 +238,12 @@
                                         </span>
                                     </p>
 
-                                    <a
-                                        href="{{ route('files.show', $user->curriculum->id) }}"
-                                        title="{{ $user->curriculum->file_name }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="mx-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 sm:mx-0"
-                                    >
-                                        <i
-                                            class="fa-solid fa-arrow-up-right-from-square"
-                                            aria-hidden="true"
-                                        ></i>
+                                    <x-button-open-file
+                                        :file="$user->curriculum"
+                                    />
 
-                                        Apri
-                                    </a>
+                                   
+                                    
 
                                 </div>
                             </div>
