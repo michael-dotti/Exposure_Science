@@ -161,14 +161,14 @@
                         <div class="flex flex-1 flex-col gap-3">
                             <div class="grid w-full grid-cols-1 items-center gap-5 sm:grid-cols-[52px_minmax(0,1fr)_auto] bg-gray-900/50 p-4 transition rounded-xl">
                                 
-                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 transition group-hover:bg-cyan-500 group-hover:text-white">
+                                <span class="mx-auto flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-3xl text-cyan-400 transition group-hover:bg-cyan-500 group-hover:text-white sm:mx-0 sm:h-11 sm:w-11 sm:text-base"> 
                                     <i
                                         class="fa-regular fa-envelope"
                                         aria-hidden="true"
                                     ></i>
                                 </span>
 
-                                <span class="min-w-0">
+                                <span class="min-w-0 text-center sm:text-left">
                                     <span class="block text-xs font-bold uppercase tracking-wider text-gray-400">
                                         E-mail
                                     </span>
@@ -182,6 +182,7 @@
                                     href="mailto:{{ $user->email }}" 
                                     rel="noopener noreferrer" 
                                     icon="fa-solid fa-arrow-up-right-from-square"
+                                    class="mx-auto sm:mx-0"
                                 >
                                     Apri posta
                                 </x-primary-link-button>
@@ -190,14 +191,13 @@
                             @if ($user->website)
                                 
                                 <div class="grid w-full grid-cols-1 items-center gap-5 sm:grid-cols-[52px_minmax(0,1fr)_auto] bg-gray-900/50 p-4 transition rounded-xl">
-                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 transition group-hover:bg-cyan-500 group-hover:text-white">
-                                        <i
+                                    <span class="mx-auto flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-3xl text-cyan-400 transition group-hover:bg-cyan-500 group-hover:text-white sm:mx-0 sm:h-11 sm:w-11 sm:text-base">  <i
                                             class="fa-solid fa-globe"
                                             aria-hidden="true"
                                         ></i>
                                     </span>
 
-                                    <span class="min-w-0">
+                                    <span class="min-w-0 text-center sm:text-left">
                                         <span class="block text-xs font-bold uppercase tracking-wider text-gray-400">
                                             Sito web
                                         </span>
@@ -214,6 +214,7 @@
                                         :title="$user->website"
                                         target="_blank"
                                         icon="fa-solid fa-arrow-up-right-from-square"
+                                        class="mx-auto sm:mx-0"
                                     >
                                         Apri posta
                                     </x-primary-link-button>
@@ -236,14 +237,15 @@
 
                                 <div class="grid w-full grid-cols-1 items-center gap-5 sm:grid-cols-[52px_minmax(0,1fr)_auto]">
 
-                                    <div class="mx-auto flex h-13 w-13 items-center justify-center rounded-xl bg-amber-400/15 text-xl text-amber-400 sm:mx-0">
+                                    
+                                    <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-amber-400/15 text-3xl text-amber-400 sm:mx-0 sm:h-13 sm:w-13 sm:text-xl">
                                         <i
                                             class="fa-regular fa-file-lines"
                                             aria-hidden="true"
                                         ></i>
                                     </div>
 
-                                    <p class="min-w-0 text-center text-sm font-medium leading-6 text-gray-200 sm:text-left">
+                                    <p class="min-w-0 text-center text-base font-medium leading-7 text-gray-200 sm:text-left sm:text-sm sm:leading-6">
                                         Curriculum di
 
                                         <span class="block wrap-break-word font-bold text-white">
@@ -253,6 +255,7 @@
 
                                     <x-button-open-file
                                         :file="$user->curriculum"
+                                        class="mx-auto items-center sm:mx-0 sm:items-start sm:mt-0"
                                     />
 
                                 </div>
