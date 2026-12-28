@@ -28,7 +28,8 @@
     @if($title) 
         title="{{ $title }}" 
     @endif
-    {{ $attributes->merge(['class'=>'inline-flex items-center w-fit gap-2 px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold rounded-lg shadow transition']) }}
+    {{ $attributes->merge(['class'=>'inline-flex items-center w-fit gap-2 px-5 py-3 bg-cyan-500 hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-400
+               focus:ring-offset-2 focus:ring-offset-gray-800" shadow-md text-white font-semibold rounded-lg transition']) }}
 >
     @if ($icon)
         <i class="{{ $icon }} w-4 h-4 fill-current shrink-0"></i>

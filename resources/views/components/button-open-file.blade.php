@@ -15,22 +15,13 @@
         </p>
     @endif
 
-    <a
-        href="{{ route('files.show', $file->id) }}"
-        title="{{ $file->file_name }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex min-w-28 items-center justify-center gap-2 rounded-xl
-               bg-cyan-500 px-5 py-3 font-semibold text-white shadow-md
-               transition duration-200 hover:bg-cyan-600
-               focus:outline-none focus:ring-2 focus:ring-cyan-400
-               focus:ring-offset-2 focus:ring-offset-gray-800"
+    <x-primary-link-button
+        :href="route('files.show', $file->id)" 
+        :title="$file->file_name" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        icon="fa-solid fa-arrow-up-right-from-square"
     >
-        <i
-            class="fa-solid fa-arrow-up-right-from-square"
-            aria-hidden="true"
-        ></i>
-
-        <span>{{ $buttonText }}</span>
-    </a>
+        {{ $buttonText }}
+    </x-primary-link-button>
 </div>
