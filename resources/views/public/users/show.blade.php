@@ -143,12 +143,12 @@
             @endif
 
             {{-- Contatti e curriculum --}}
-            <section class="border-t border-white/10 bg-gray-900/60 p-5 sm:p-6">
+            <section class="border-t border-white/10 bg-gray-900/60 p-5 lg:p-6">
 
                 <div
                     @class([
                         'grid grid-cols-1 items-stretch gap-5',
-                        'md:grid-cols-2' => $user->curriculum,
+                        'xl:grid-cols-2' => $user->curriculum,
                     ])
                 >
                     {{-- Contatti --}}
@@ -159,11 +159,8 @@
                         </h2>
 
                         <div class="flex flex-1 flex-col gap-3">
-
-                            <a
-                                href="mailto:{{ $user->email }}"
-                                class="group flex min-w-0 items-center gap-4 rounded-xl bg-gray-900/50 p-4 transition hover:bg-gray-900"
-                            >
+                            <div class="grid w-full grid-cols-1 items-center gap-5 sm:grid-cols-[52px_minmax(0,1fr)_auto] bg-gray-900/50 p-4 transition rounded-xl">
+                                
                                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 transition group-hover:bg-cyan-500 group-hover:text-white">
                                     <i
                                         class="fa-regular fa-envelope"
@@ -176,19 +173,23 @@
                                         E-mail
                                     </span>
 
-                                    <span class="mt-1 block break-all font-semibold text-gray-100 group-hover:text-cyan-400">
+                                    <span class="mt-1 block break-all font-semibold text-gray-100 group-hover:text-cyan-400 truncate">
                                         {{ $user->email }}
                                     </span>
                                 </span>
-                            </a>
 
-                            @if ($user->website)
-                                <a
-                                    href="{{ $user->website }}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="group flex min-w-0 items-center gap-4 rounded-xl bg-gray-900/50 p-4 transition hover:bg-gray-900"
+                                <x-primary-link-button
+                                    href="mailto:{{ $user->email }}" 
+                                    rel="noopener noreferrer" 
+                                    icon="fa-solid fa-arrow-up-right-from-square"
                                 >
+                                    Apri posta
+                                </x-primary-link-button>
+                                
+                            </div>
+                            @if ($user->website)
+                                
+                                <div class="grid w-full grid-cols-1 items-center gap-5 sm:grid-cols-[52px_minmax(0,1fr)_auto] bg-gray-900/50 p-4 transition rounded-xl">
                                     <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 transition group-hover:bg-cyan-500 group-hover:text-white">
                                         <i
                                             class="fa-solid fa-globe"
@@ -201,11 +202,23 @@
                                             Sito web
                                         </span>
 
-                                        <span class="mt-1 block break-all font-semibold text-gray-100 group-hover:text-cyan-400">
+                                        <span class="mt-1 block break-all font-semibold text-gray-100 group-hover:text-cyan-400 truncate"
+                                        title="{{ $user->website }}">
                                             {{ $user->website }}
                                         </span>
                                     </span>
-                                </a>
+
+                                    <x-primary-link-button
+                                        :href="$user->website" 
+                                        rel="noopener noreferrer"
+                                        :title="$user->website"
+                                        target="_blank"
+                                        icon="fa-solid fa-arrow-up-right-from-square"
+                                    >
+                                        Apri posta
+                                    </x-primary-link-button>
+                                </div>
+                                
                             @endif
 
                         </div>
@@ -219,7 +232,7 @@
                                 Curriculum Vitae
                             </h2>
 
-                            <div class="flex flex-1 items-center rounded-xl bg-gray-900/50 px-5 py-5">
+                            <div class="items-start rounded-xl bg-gray-900/50 p-4">
 
                                 <div class="grid w-full grid-cols-1 items-center gap-5 sm:grid-cols-[52px_minmax(0,1fr)_auto]">
 
@@ -241,9 +254,6 @@
                                     <x-button-open-file
                                         :file="$user->curriculum"
                                     />
-
-                                   
-                                    
 
                                 </div>
                             </div>
