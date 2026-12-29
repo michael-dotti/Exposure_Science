@@ -68,7 +68,7 @@
           
 
       <x-slot:buttons>
-        <div class="my-4 flex items-center justify-end gap-3">
+        <div class="my-4 flex items-center justify-end gap-6">
           <x-save-button type="submit" >Salva</x-save-button>
           <a href="/admin/users/show">
             <x-danger-button type="button" >Annulla</x-danger-button>
