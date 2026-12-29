@@ -56,7 +56,7 @@
         {{ $slot }}
 
         @isset($actions)
-            <div class="mt-6 flex items-center justify-end gap-3 border-t border-white/10 py-5">
+            <div class="mt-6 flex items-center justify-end gap-6 border-t border-white/10 py-5">
                 {{ $actions }}
             </div>
         @endisset

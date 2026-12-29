@@ -4,7 +4,7 @@
     
     <div class="min-h-16 py-3 px-4 flex flex-wrap items-center justify-between border-b gap-4 border-white/10 bg-slate-700 shrink-0">
         
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-6">
             {{ $buttons }}
         </div>
         

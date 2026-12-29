@@ -79,7 +79,7 @@
 
     @if (isset($buttons))
         <div @class([
-            'mx-auto mt-6 flex w-full max-w-4xl flex-col items-start gap-4 py-5 sm:flex-row sm:items-center sm:justify-end sm:gap-x-3',
+            'mx-auto mt-6 flex w-full max-w-4xl flex-col items-start gap-x-3 py-5 sm:flex-row sm:items-center sm:justify-end sm:gap-x-6',
             'border-t border-white/10' => $divider
         ])>
             {{ $buttons }}

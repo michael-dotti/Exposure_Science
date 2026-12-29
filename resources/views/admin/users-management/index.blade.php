@@ -10,7 +10,7 @@
                     <div class="flex items-center flex-1 space-x-4">
                         <h5 class="text-white">Ecco tutti i tuoi collaboratori</h5>
                     </div>
-                    <div class="flex flex-col shrink-0 space-y-3 md:flex-row md:items-center lg:justify-end md:space-y-0 md:space-x-3">
+                    <div class="flex flex-col shrink-0 gap-y-2 md:flex-row md:items-center lg:justify-end md:gap-y-0 md:gap-x-6">
                         <x-button-create href="{{ route('admin.users-management.create') }}">Aggiungi Ricercatore</x-button-create>
                         <x-user-status-filter />
                     </div>
@@ -66,7 +66,7 @@
 
                                     {{-- Azioni --}}
                                     <td class="px-4 py-2 font-medium text-white w-auto align-middle">
-                                        <div class="flex flex-col xl:flex-row gap-2 items-center max-w-36">
+                                        <div class="flex flex-col xl:flex-row xl:gap-x-6 xl:gap-y-0 gap-x-0 gap-y-3 items-center max-w-36">
                                             @if ($user->trashed())
                                                 <x-button-blue type="submit" form="form-restore-{{ $user->id }}" class="px-2">Ripristina</x-button-blue>
                                                 <x-danger-button data-modal-target="forceDeleteModal-{{ $user->id }}" data-modal-toggle="forceDeleteModal-{{ $user->id }}" class="px-2">Elimina Definitivamente</x-danger-button>

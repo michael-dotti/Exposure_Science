@@ -64,7 +64,7 @@
                 </p>
             @endif
 
-            <div class="pointer-events-auto relative z-30 mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+            <div class="pointer-events-auto relative z-30 mt-4 flex flex-wrap items-center gap-6 border-t border-white/10 pt-3">
 
                 {{ $actions ?? '' }}
 
